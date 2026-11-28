@@ -7,6 +7,7 @@ import com.auth_system.demo.dto.ResetPasswordRequest;
 import com.auth_system.demo.repository.PasswordResetTokenRepository;
 import com.auth_system.demo.repository.UserRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import java.time.LocalDateTime;
 import java.security.MessageDigest;
@@ -54,7 +55,7 @@ public class PasswordResetService {
             throw new IllegalStateException("Could not hash reset token", exception);
         }
     }
-
+     @Transactional 
     public void forgotPassword(ForgotPasswordRequest request){
    User user =userRepository.findByEmail(request.getEmail()).orElse(null);
 //dont reveal whether an email exist
@@ -79,6 +80,7 @@ public class PasswordResetService {
                     + rawToken
     );}
 
+    @Transactional
     public void resetPassword(ResetPasswordRequest request){
 
         //hash the token recieved by the user
