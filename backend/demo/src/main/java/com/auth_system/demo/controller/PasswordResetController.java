@@ -37,7 +37,7 @@ public class PasswordResetController {
         @PostMapping("reset-password")
         public ResponseEntity<Map<String,String>> resetPassword( @Valid @RequestBody ResetPasswordRequest request) {
            passwordResetService.resetPassword(request);
-            return ResponseEntity.ok(Map.of("message","your password has been reset successfully"))
+            return ResponseEntity.ok(Map.of("message","your password has been reset successfully"));
 
 }
 }
