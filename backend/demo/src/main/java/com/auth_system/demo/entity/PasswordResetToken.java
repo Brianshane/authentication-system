@@ -67,6 +67,13 @@ public LocalDateTime getExpiryDate(){
 public void setExpiryDate(LocalDateTime expiryDate){
     this.expiryDate =expiryDate;
 }
+public boolean isUsed(){
+    return used;
+}
+
+public void setUsed(boolean used){
+    this.used = used ;
+}
 
 
 }

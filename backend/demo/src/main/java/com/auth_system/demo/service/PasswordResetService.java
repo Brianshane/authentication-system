@@ -3,9 +3,11 @@ package com.auth_system.demo.service;
 import com.auth_system.demo.entity.PasswordResetToken;
 import com.auth_system.demo.entity.User;
 import com.auth_system.demo.dto.ForgotPasswordRequest;
+import com.auth_system.demo.dto.ResetPasswordRequest;
 import com.auth_system.demo.repository.PasswordResetTokenRepository;
 import com.auth_system.demo.repository.UserRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import java.time.LocalDateTime;
 import java.security.MessageDigest;
 import java.security.SecureRandom;
@@ -16,15 +18,19 @@ public class PasswordResetService {
 
     private final UserRepository userRepository;
     private final PasswordResetTokenRepository tokenRepository;
+    private final PasswordEncoder passwordEncoder;
 
     private final SecureRandom secureRandom = new SecureRandom();
 
     public PasswordResetService(
             UserRepository userRepository,
-            PasswordResetTokenRepository tokenRepository) {
+            PasswordResetTokenRepository tokenRepository,
+            PasswordEncoder passwordEncoder
+        ) {
 
         this.userRepository = userRepository;
         this.tokenRepository = tokenRepository;
+        this.passwordEncoder = passwordEncoder;
     }
 
     private String generateToken() {
@@ -71,7 +77,42 @@ public class PasswordResetService {
     System.out.println(
             "PASSWORD RESET LINK: http://localhost:5173/reset-password?token="
                     + rawToken
-    );
+    );}
+
+    public void resetPassword(ResetPasswordRequest request){
+
+        //hash the token recieved by the user
+        String hashedToken = hashToken(request.getToken());
+
+        //find the token in the database
+        PasswordResetToken resetToken = tokenRepository
+        .findByTokenHash(hashedToken)
+        .orElseThrow(()-> new IllegalArgumentException("invlaid reset token"));
+
+        //check whether the token has been used
+        if(resetToken.isUsed()){
+            throw new IllegalArgumentException("reset token has alredy been used");
+        }
+        //check whether the token has expired
+        if(resetToken.getExpiryDate().isBefore(LocalDateTime.now())){
+            throw new IllegalArgumentException("reset token has expired");
+        }
+
+        //associate token with the user
+        User user = resetToken.getUser();
+
+        //hash the new password using Bcrypt
+        user.setPassword(passwordEncoder.encode(request.getNewPassword()));
+
+        //save updated password
+        userRepository.save(user);
+
+        //mark the token as used
+        resetToken.setUsed(true);
+        tokenRepository.save(resetToken);
+
+        //daleting any other reset token belongint o this user
+        tokenRepository.deleteByUser_Id(user.getId());
     }
 
 
