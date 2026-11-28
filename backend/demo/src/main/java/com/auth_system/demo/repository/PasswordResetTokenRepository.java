@@ -9,5 +9,5 @@ import com.auth_system.demo.entity.PasswordResetToken;
 public interface PasswordResetTokenRepository extends JpaRepository <PasswordResetToken ,Long> {
 
     Optional<PasswordResetToken>  findByTokenHash(String tokenHash);
-     void deleteByUserId(Long userId);
+     void deleteByUser_Id(Long userId);
 }
