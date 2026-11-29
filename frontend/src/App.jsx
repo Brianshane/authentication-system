@@ -1,5 +1,6 @@
 import {BrowserRouter,Routes,Route,Navigate} from "react-router-dom"
 import { useAuth } from "./context/AuthContext";
+import Register from "./pages/Register";
 
 function App() {
 const {isAuthenticated} = useAuth;
@@ -12,9 +13,8 @@ const {isAuthenticated} = useAuth;
       path ="/"
       element = {<Navigate to= "/register" replace />}/>
 
-      <Route
-      path ="/Register"
-      element = {<h1>Registation Page</h1>} />
+      
+      <Route path="/register" element={<Register />} />
 
       <Route
       path ="/Login"
