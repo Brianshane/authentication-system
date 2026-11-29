@@ -2,6 +2,7 @@ import {BrowserRouter,Routes,Route,Navigate} from "react-router-dom"
 import { useAuth } from "./context/AuthContext";
 import Register from "./pages/Register";
 import Login from "./pages/Login";
+import Dashboard from "./pages/Dashboard";
 
 function App() {
 const {isAuthenticated} = useAuth();
@@ -31,7 +32,7 @@ const {isAuthenticated} = useAuth();
       <Route
       path = "/Dashboard"
       element = {
-        isAuthenticated ?<h1>dashboard</h1>:<Navigate to = "/Login" replace /> 
+        isAuthenticated ? <Dashboard /> : <Navigate to="/Login" replace />
       } />
       <Route
       path = "*"
