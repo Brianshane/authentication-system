@@ -3,7 +3,7 @@ import { useAuth } from "./context/AuthContext";
 import Register from "./pages/Register";
 
 function App() {
-const {isAuthenticated} = useAuth;
+const {isAuthenticated} = useAuth();
 
 
   return (

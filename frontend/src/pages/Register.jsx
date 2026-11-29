@@ -1,6 +1,6 @@
 import { useState } from "react";
 import {Link, useNavigate} from "react-router-dom"
-import{api} from "../Services"
+import{api} from "../Services/API"
 
 function Register(){
     const navigate = useNavigate();
@@ -17,6 +17,8 @@ function Register(){
     const [error , setError]= useState("");
     const[success, setSuccess] = useState("");
     const[loading , setLoading] = useState(false);
+    const[showPassword, setShowPassword] = useState(false);
+    const[showConfirmPassword, setShowConfirmPassword] = useState(false);
 
     //handling input changes
     const handleChange = (e) =>{
@@ -27,8 +29,8 @@ function Register(){
    //hande form submission
     const handleSubmit = async (e)=>{
         e.preventDefault();
-        setError();
-        setSuccess();
+        setError("");
+        setSuccess("");
 
         //CheckPasswords
         if(formData.password !== formData.confirmPassword){
@@ -38,7 +40,7 @@ function Register(){
         setLoading(true);
         try{
             const response = await api.post("/api/auth/register",{
-                fullName:formData.fullname,
+                fullName:formData.fullName,
                 email:formData.email,
                 password:formData.password
 
@@ -46,9 +48,8 @@ function Register(){
 
             setSuccess(
                 typeof response.data === "string"
-                ?
-                response.data
-                :response.data?.message||"registation successfull"
+                ? response.data
+                : response.data?.message || "Registration successful"
             );
             setTimeout(()=>{navigate("/Login")},1500)
         }
@@ -56,19 +57,19 @@ function Register(){
             setError(
                 err.response?.data?.message ||
                  err.response?.data ||
-                 "registration failed eplease try again"
+                 "Registration failed. Please try again"
             );
         } finally {setLoading (false)}
 
         
     };
     return(
-        <div className = "min-h-screen flex items-center justify-center big-gray-100 px-4 py-10">
+        <div className = "min-h-screen flex items-center justify-center bg-gray-100 px-4 py-10">
             <div className= "w-full max-w-md bg-white p-8 rounded-2xl shadow-lg">
                 <h1 className = "text-3xl font-bold text-center mb-2">
                     create account
                 </h1>
-                <p clssName = "text-gray-500 text-center mb-8">
+                <p className = "text-gray-500 text-center mb-8">
                     Register to get started
                 </p>
                 {error && 
@@ -80,7 +81,7 @@ function Register(){
                         {success}
 
                     </div>)}
-                    <form onSubmit={handleSubmit} className="sapace-y-5">
+                    <form onSubmit={handleSubmit} className="space-y-5">
                         <div>
                             <label className="block mb-2 font-medium">fullName</label>
                             <input 
@@ -107,28 +108,48 @@ function Register(){
                         </div>
                          <div>
                             <label className="block mb-2 font-medium">password</label>
-                            <input
-                            type="password"
-                            name="password"
-                            value={formData.password}
-                            onChange={handleChange}
-                            placeholder="enter userpassword"
-                            required
-                            className="w-full border border-gray-300 rounded-lg p-3 outline-none focus:ring-2 focus:ring-blue-500"
-                            />
+                            <div className="relative">
+                                <input
+                                type={showPassword ? "text" : "password"}
+                                name="password"
+                                value={formData.password}
+                                onChange={handleChange}
+                                placeholder="enter userpassword"
+                                required
+                                className="w-full border border-gray-300 rounded-lg p-3 pr-12 outline-none focus:ring-2 focus:ring-blue-500"
+                                />
+                                <button
+                                type="button"
+                                onClick={() => setShowPassword((visible) => !visible)}
+                                aria-label={showPassword ? "Hide password" : "Show password"}
+                                className="absolute right-3 top-1/2 -translate-y-1/2 text-sm font-medium text-gray-600 hover:text-blue-600"
+                                >
+                                    {showPassword ? "Hide" : "Show"}
+                                </button>
+                            </div>
                         </div>
                          <div>
                             <label className="block mb-2 font-medium">confirmpassword</label>
-                            <input
-                            type="password"
-                            name="confirmpassword"
-                            value={formData.confirmPassword}
-                            onChange={handleChange}
-                            placeholder="confirm pasword"
-                            required
-                            className="w-full border border-gray-300 rounded-lg p-3 outline-none focus:ring-2 focus:ring-blue-500"
-                            />
+                            <div className="relative">
+                                <input
+                                type={showConfirmPassword ? "text" : "password"}
+                                name="confirmPassword"
+                                value={formData.confirmPassword}
+                                onChange={handleChange}
+                                placeholder="confirm pasword"
+                                required
+                                className="w-full border border-gray-300 rounded-lg p-3 pr-12 outline-none focus:ring-2 focus:ring-blue-500"
+                                />
+                                <button
+                                type="button"
+                                onClick={() => setShowConfirmPassword((visible) => !visible)}
+                                aria-label={showConfirmPassword ? "Hide confirm password" : "Show confirm password"}
+                                className="absolute right-3 top-1/2 -translate-y-1/2 text-sm font-medium text-gray-600 hover:text-blue-600"
+                                >
+                                    {showConfirmPassword ? "Hide" : "Show"}
+                                </button>
                             </div>
+                        </div>
                             
                             <button
                             type="submit"
