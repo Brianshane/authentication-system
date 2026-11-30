@@ -271,8 +271,219 @@ Tested functionality includes:
 
 ## 9. Author
 
-**Brian Cheruiyot**
+# Authentication System – Frontend
 
-Full-Stack Software Engineering Project
+A responsive authentication frontend built with **React, Vite, and Tailwind CSS**, integrated with a Spring Boot REST API.
 
-Backend developed using Java, Spring Boot, Spring Security, and MySQL.
+The application provides user registration, login, JWT-based authentication, password recovery, and a protected dashboard.
+
+## Technologies Used
+
+- **React** – Building reusable user interface components.
+- **Vite** – Frontend development and build tool.
+- **Tailwind CSS v4** – Styling and responsive design.
+- **React Router DOM** – Client-side routing and navigation.
+- **Axios** – Making HTTP requests to the backend API.
+- **JavaScript (ES6+)** – Application logic.
+- **Session Storage** – Temporarily storing authentication tokens and user information.
+
+## Features
+
+### 1. User Registration
+
+- Allows new users to create accounts.
+- Collects full name, email, password, and password confirmation.
+- Checks that password and confirmation match.
+- Sends registration data to the Spring Boot backend.
+- Displays success and error messages.
+
+### 2. User Login
+
+- Authenticates users using email and password.
+- Sends credentials to the backend.
+- Receives a JWT upon successful authentication.
+- Stores the JWT and user information in session storage.
+- Redirects authenticated users to the dashboard.
+
+### 3. Forgot Password
+
+- Allows users to request a password reset.
+- Accepts the registered email address.
+- Sends a request to the backend to generate a reset token.
+- Displays feedback after submitting the request.
+
+### 4. Reset Password
+
+- Designed to allow users to set a new password using a reset token.
+- Integrates with the backend password-reset endpoint.
+
+### 5. Protected Dashboard
+
+- Accessible to authenticated users.
+- Sends the JWT through the Authorization header.
+- Retrieves protected information from the backend.
+- Displays the authenticated user's email and dashboard message.
+
+### 6. Logout
+
+- Removes the JWT and user information from session storage.
+- Clears authentication state.
+- Redirects users to the login page.
+
+## Project Structure
+
+```text
+src/
+│
+├── components/
+│
+├── pages/
+│   ├── Register.jsx
+│   ├── Login.jsx
+│   ├── ForgotPassword.jsx
+│   ├── ResetPassword.jsx
+│   └── Dashboard.jsx
+│
+├── services/
+│   └── api.js
+│
+├── context/
+│   └── AuthContext.jsx
+│
+├── App.jsx
+├── main.jsx
+└── index.css
+│
+├── public/
+│
+├── package.json
+├── vite.config.js
+└── README.md
+```
+
+## Application Routes
+
+| Route              | Description               |
+| ------------------ | ------------------------- |
+| `/`                | Redirects to registration |
+| `/register`        | User registration         |
+| `/login`           | User login                |
+| `/forgot-password` | Request password reset    |
+| `/reset-password`  | Reset password            |
+| `/dashboard`       | Protected dashboard       |
+
+## Backend API Integration
+
+The frontend communicates with the Spring Boot backend running on:
+
+```text
+http://localhost:8080
+```
+
+### API Endpoints
+
+| Method | Endpoint                    | Purpose                      |
+| ------ | --------------------------- | ---------------------------- |
+| POST   | `/api/auth/register`        | Register a user              |
+| POST   | `/api/auth/login`           | Authenticate a user          |
+| POST   | `/api/auth/forgot-password` | Request password reset       |
+| POST   | `/api/auth/reset-password`  | Reset password               |
+| GET    | `/api/dashboard`            | Retrieve protected dashboard |
+
+### JWT Authentication
+
+After a successful login, the backend returns a JWT.
+
+The frontend stores the token in session storage and sends it when accessing protected endpoints.
+
+Example:
+
+```javascript
+const response = await api.get("/api/dashboard", {
+  headers: {
+    Authorization: `Bearer ${token}`,
+  },
+});
+```
+
+The backend validates the token before returning protected resources.
+
+## Installation and Setup
+
+### Prerequisites
+
+Ensure you have the following installed:
+
+- Node.js
+- npm
+- Git
+- Spring Boot backend
+- MySQL database
+
+### 1. Clone the Repository
+
+```bash
+git clone <your-frontend-repository-url>
+```
+
+### 2. Navigate into the Project
+
+```bash
+cd <your-project-folder>
+```
+
+### 3. Install Dependencies
+
+```bash
+npm install
+```
+
+### 4. Start the Development Server
+
+```bash
+npm run dev
+```
+
+The application will normally be available at:
+
+```text
+http://localhost:5173
+```
+
+### 5. Start the Backend
+
+Ensure the Spring Boot backend and MySQL database are running on their configured ports.
+
+The frontend communicates with the backend at `http://localhost:8080`.
+
+## Running the Application
+
+For the complete application to work:
+
+1. Start the MySQL database.
+2. Start the Spring Boot backend.
+3. Start the React frontend using `npm run dev`.
+4. Open the frontend in your browser.
+5. Register an account and test the authentication flow.
+
+## Security Considerations
+
+- Passwords are handled and hashed by the backend using BCrypt.
+- Authentication is handled using JWT.
+- Protected requests include the JWT in the Authorization header.
+- The backend validates JWT signatures and expiration.
+- The frontend uses session storage, which is cleared when the browser tab session ends in normal browsing scenarios.
+
+**Note:** Session storage is accessible to JavaScript. For production applications, consider stronger token-storage protections, such as secure, HttpOnly cookies, alongside appropriate CSRF protections.
+
+## Future Improvements
+
+- Integrate an email service for password-reset links.
+- Implement and fully test the reset-password page.
+- Add form validation and improved error handling.
+- Add loading indicators and better user feedback.
+- Improve responsive design and accessibility.
+- Add automated frontend tests.
+- Deploy the frontend and backend.
+
+
