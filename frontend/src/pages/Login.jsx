@@ -96,7 +96,7 @@ function Login(){
                         </div>
                         <div className="text-right">
                         <Link
-                        to="/ForgotPassword"
+                        to="/forgot-password"
                         className="text-blue-600 hover:underline text-sm">Forgot Password?</Link>
                         </div>
                         <button 

@@ -3,6 +3,8 @@ import { useAuth } from "./context/AuthContext";
 import Register from "./pages/Register";
 import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
+import ForgotPassword from "./pages/ForgotPassword";
+import ResetPassword from "./pages/ResetPassword";
 
 function App() {
 const {isAuthenticated} = useAuth();
@@ -22,12 +24,12 @@ const {isAuthenticated} = useAuth();
       path ="/Login"  element = {<Login/>}/>
 
       <Route
-      path ="/ForgotPassword"
-      element = {<h1>ForgotPassword page</h1>} />
+      path ="/forgot-password"
+      element = {<ForgotPassword/>} />
 
       <Route
-      path = "/ResetPassword"
-      element ={<h1>ResetPassword page</h1>} />
+      path = "/reset-password"
+      element ={<ResetPassword />} />
 
       <Route
       path = "/Dashboard"
